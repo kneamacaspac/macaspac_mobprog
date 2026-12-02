@@ -1,5 +1,11 @@
 # macaspac_mobprog
 
+Lab Activity 3A Laboratory Discussion Answer ():
+
+I managed to integrate the widgets into another screen by importing the existing widget files and calling them inside the appropriate sections of the 'ProfileScreen'. For example, I reused the 'NewsfeedCard' widget for the Posts tab, used 'CustomInfo' for the About tab, and implemented 'GridView.count()' for the Photos tab. I also modified the image handling in the 'NewsfeedCard' to support both asset and network images, including a fallback when the image path is empty or invalid.
+
+One of the challenges I encountered was figuring out how to reuse the existing widgets without having to recreate their layouts and functions. I also had difficulty handling different image sources since Flutter uses different methods for asset and network images. I addressed these by checking the widget parameters and modifying the image handling to determine which method to use depending on the image path. Through this, I was able to make the widgets reusable while keeping the design consistent across different screens.
+
 Lab Activity 2A Laboratory Discussion Answer (Discuss how you manage to do the posts and the notification efficiently. Also, how you’ve accomplished the enhancement states the challenges and how you address them):
 
 I managed the posts by using a list of data and 'ListView.builder()' so I could display multiple posts without manually creating each card. I also used a reusable 'NotificationWidget' to display notifications with different information. For the enhancements, I made the AppBar title dynamic using '\_selectedIndex', added more items to the 'BottomNavigationBar', changed the application name, and applied a new color palette.

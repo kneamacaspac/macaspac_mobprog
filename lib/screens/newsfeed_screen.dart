@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:macaspac_mobprog/constants.dart';
 import 'package:macaspac_mobprog/widgets/newsfeed_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
@@ -9,7 +8,6 @@ class NewsfeedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // List of post data
     final List<Map<String, dynamic>> posts = [
       {
         'userName': 'Steve Rogers',
@@ -37,6 +35,15 @@ class NewsfeedScreen extends StatelessWidget {
         'hasImage': true,
         'imagePath': null,
         'avatarPath': 'assets/images/steve.jpg',
+      },
+      {
+        'userName': 'Tony Stark',
+        'postContent': 'A little upgrade never hurts.',
+        'date': 'October 18, 2026',
+        'numOfLikes': 1500,
+        'hasImage': true,
+        'imagePath': 'https://picsum.photos/600/400',
+        'avatarPath': 'https://i.pravatar.cc/150?img=12',
       },
     ];
 

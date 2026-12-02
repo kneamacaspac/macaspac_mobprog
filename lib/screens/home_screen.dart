@@ -3,6 +3,7 @@ import 'package:macaspac_mobprog/constants.dart';
 
 import 'package:macaspac_mobprog/screens/newsfeed_screen.dart';
 import 'package:macaspac_mobprog/screens/notification_screen.dart';
+import 'package:macaspac_mobprog/screens/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -49,7 +50,7 @@ class HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
-          Center(child: Text('Profile Screen', style: TextStyle(fontSize: 20))),
+          ProfileScreen(),
         ],
 
         // Updates the selected index when swiping pages

@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:macaspac_new_mobprog/constants.dart';
 import 'package:macaspac_mobprog/widgets/custom_text.dart';
-import 'package:macaspac_mobprog/widgets/post_image.dart';
-import 'package:macaspac_mobprog/widgets/profile_avatar.dart';
 import 'package:macaspac_mobprog/widgets/post_like_button.dart';
 import 'package:macaspac_mobprog/widgets/post_action_button.dart';
 
@@ -15,6 +12,7 @@ class NewsfeedCard extends StatelessWidget {
   final bool? hasImage;
   final String? imagePath;
   final String? avatarPath;
+
   const NewsfeedCard({
     super.key,
     required this.userName,
@@ -25,6 +23,63 @@ class NewsfeedCard extends StatelessWidget {
     this.imagePath,
     this.avatarPath,
   });
+
+  Widget buildFallback({double? width, double? height, bool isAvatar = false}) {
+    return Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(
+        color: Colors.grey[300],
+        shape: isAvatar ? BoxShape.circle : BoxShape.rectangle,
+      ),
+      child: Center(
+        child: Icon(
+          isAvatar ? Icons.person : Icons.image_not_supported_outlined,
+          color: Colors.grey[600],
+          size: isAvatar ? 25 : 50,
+        ),
+      ),
+    );
+  }
+
+  Widget buildImage(
+    String? path, {
+    double? width,
+    double? height,
+    bool isAvatar = false,
+  }) {
+    if (path == null || path.trim().isEmpty) {
+      return buildFallback(width: width, height: height, isAvatar: isAvatar);
+    }
+
+    final imagePath = path.trim();
+
+    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+      return Image.network(
+        imagePath,
+        width: width,
+        height: height,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          return buildFallback(
+            width: width,
+            height: height,
+            isAvatar: isAvatar,
+          );
+        },
+      );
+    }
+
+    return Image.asset(
+      imagePath,
+      width: width,
+      height: height,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return buildFallback(width: width, height: height, isAvatar: isAvatar);
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,9 +96,15 @@ class NewsfeedCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                ProfileAvatar(imagePath: avatarPath, radius: 20),
+                ClipOval(
+                  child: buildImage(
+                    avatarPath,
+                    width: 40,
+                    height: 40,
+                    isAvatar: true,
+                  ),
+                ),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,8 +116,6 @@ class NewsfeedCard extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         CustomText(
                           text: date,
@@ -73,12 +132,11 @@ class NewsfeedCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                Spacer(),
-                Icon(Icons.more_horiz),
+                const Spacer(),
+                const Icon(Icons.more_horiz),
               ],
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            // post Content
             CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
@@ -86,26 +144,18 @@ class NewsfeedCard extends StatelessWidget {
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
             if (hasImage == true)
-              imagePath != null
-                  ? PostImage(imagePath: imagePath!)
-                  : Container(
-                      height: 200,
-                      width: double.infinity,
-                      color: Colors.grey[300],
-                      child: const Center(
-                        child: Icon(
-                          Icons.image_outlined,
-                          size: 50,
-                          color: Colors.grey,
-                        ),
-                      ),
-                    ),
-
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: buildImage(
+                  imagePath,
+                  width: double.infinity,
+                  height: 200,
+                ),
+              ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 PostLikeButton(initialLikes: numOfLikes ?? 0),
-
                 PostActionButton(
                   icon: Icons.comment_outlined,
                   label: 'Comment',
@@ -115,7 +165,6 @@ class NewsfeedCard extends StatelessWidget {
                     );
                   },
                 ),
-
                 PostActionButton(
                   icon: Icons.share_outlined,
                   label: 'Share',
@@ -129,28 +178,24 @@ class NewsfeedCard extends StatelessWidget {
             ),
             Row(
               children: [
-                Icon(Icons.person),
+                const Icon(Icons.person),
                 SizedBox(width: ScreenUtil().setWidth(10)),
-                Container(
-                  padding: EdgeInsets.fromLTRB(
-                    ScreenUtil().setWidth(10),
-                    0,
-                    0,
-                    0,
-                  ),
-                  alignment: Alignment.centerLeft,
-                  height: ScreenUtil().setHeight(25),
-                  width: ScreenUtil().setWidth(330),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(ScreenUtil().setSp(10)),
+                Expanded(
+                  child: Container(
+                    padding: EdgeInsets.only(left: ScreenUtil().setWidth(10)),
+                    alignment: Alignment.centerLeft,
+                    height: ScreenUtil().setHeight(25),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(ScreenUtil().setSp(10)),
+                      ),
                     ),
-                  ),
-                  child: CustomText(
-                    text: 'Write a comment...',
-                    fontSize: ScreenUtil().setSp(11),
-                    color: Colors.grey,
+                    child: CustomText(
+                      text: 'Write a comment...',
+                      fontSize: ScreenUtil().setSp(11),
+                      color: Colors.grey,
+                    ),
                   ),
                 ),
               ],
