@@ -51,7 +51,7 @@ class NewsfeedScreen extends StatelessWidget {
         'date': 'October 10, 2023',
         'numOfLikes': 0,
         'hasImage': true,
-        'imagePath': 'https://picsum.photos/seed/profile_cover/800/400',
+        'imagePath': 'https://i.redd.it/vxjoya9vcd841.jpg',
         'avatarPath': 'https://i.redd.it/vxjoya9vcd841.jpg',
       },
     ];

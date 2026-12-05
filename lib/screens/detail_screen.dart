@@ -113,6 +113,19 @@ class _DetailScreenState extends State<DetailScreen> {
               height: MediaQuery.of(context).size.height * 0.58,
             ),
 
+            if (widget.postContent.trim().isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 15,
+                  vertical: 10,
+                ),
+                child: CustomText(
+                  text: widget.postContent,
+                  fontSize: 15,
+                  color: Colors.black,
+                ),
+              ),
+
             Padding(
               padding: const EdgeInsets.all(15),
               child: Row(
