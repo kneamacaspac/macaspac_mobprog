@@ -45,6 +45,15 @@ class NewsfeedScreen extends StatelessWidget {
         'imagePath': 'https://picsum.photos/600/400',
         'avatarPath': 'https://i.pravatar.cc/150?img=12',
       },
+      {
+        'userName': 'Victor Von Doom',
+        'postContent': '',
+        'date': 'October 10, 2023',
+        'numOfLikes': 0,
+        'hasImage': true,
+        'imagePath': 'https://picsum.photos/seed/profile_cover/800/400',
+        'avatarPath': 'https://i.redd.it/vxjoya9vcd841.jpg',
+      },
     ];
 
     return Container(

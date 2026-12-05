@@ -8,51 +8,54 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, String>> notifications = [
+    final List<Map<String, dynamic>> notifications = [
       {
         'description': 'Sample description to',
         'post': 'Sample Post',
-        'name': 'Sample Name',
+        'name': 'Steve Rogers',
+        'imagePath': 'assets/images/steve.jpg',
       },
       {
         'description': 'Sample description to',
         'post': 'Sample Post',
-        'name': 'Sample Name',
+        'name': 'Tony Stark',
+        'imagePath': 'assets/images/tony.jpg',
       },
       {
         'description': 'Sample description to',
         'post': 'Sample Post',
-        'name': 'Sample Name',
+        'name': 'Steve Rogers',
+        'imagePath': 'assets/images/steve.jpg',
       },
       {
         'description': 'Sample description to',
         'post': 'Sample Post',
-        'name': 'Sample Name',
+        'name': 'Tony Stark',
+        'imagePath': 'assets/images/tony.jpg',
       },
       {
         'description': 'Sample description to',
         'post': 'Sample Post',
-        'name': 'Sample Name',
+        'name': 'Unknown User',
+        'imagePath': null,
       },
       {
         'description': 'Sample description to',
         'post': 'Sample Post',
-        'name': 'Sample Name',
+        'name': 'Unknown User',
+        'imagePath': null,
       },
       {
         'description': 'Sample description to',
         'post': 'Sample Post',
-        'name': 'Sample Name',
+        'name': 'Unknown User',
+        'imagePath': null,
       },
       {
         'description': 'Sample description to',
         'post': 'Sample Post',
-        'name': 'Sample Name',
-      },
-      {
-        'description': 'Sample description to',
-        'post': 'Sample Post',
-        'name': 'Sample Name',
+        'name': 'Unknown User',
+        'imagePath': null,
       },
     ];
 
@@ -67,9 +70,10 @@ class NotificationScreen extends StatelessWidget {
           final notification = notifications[index];
 
           return NotificationWidget(
-            description: notification['description']!,
-            post: notification['post']!,
-            name: notification['name']!,
+            description: notification['description'],
+            post: notification['post'],
+            name: notification['name'],
+            imagePath: notification['imagePath'],
           );
         },
       ),
